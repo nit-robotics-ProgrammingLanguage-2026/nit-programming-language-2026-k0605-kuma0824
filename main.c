@@ -3,28 +3,25 @@
 int main(void)
 {
     int n;
-    long total = 0;
-    int i = 1;
+    long long total = 0;
+    long long number;
+
     scanf("%d", &n);
+
     if (n < 0)
     {
         printf("NG");
         return 0;
     }
-    while (1)
+
+    // 2からnまで偶数を順番に確認する
+    for (number = 2; number <= n; number += 2)
     {
-        if (i > n)
-        {
-            break;
-        }
-        if (i % 2 != 0)
-        {
-            i++;
-            continue;
-        }
-        total += i;
-        i++;
+        // 確認した偶数を合計に加える
+        total += number;
     }
-    printf("%ld", total);
+
+    printf("%lld", total);
+
     return 0;
 }
